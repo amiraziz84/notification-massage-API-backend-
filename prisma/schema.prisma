@@ -1,0 +1,29 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            Int            @id @default(autoincrement())
+  name          String
+  email         String         @unique
+  password      String
+  notifications Notification[]
+  createdAt     DateTime       @default(now()) // ✅ add this
+  updatedAt     DateTime       @updatedAt // ✅ add this
+}
+
+// 👈 ye closing bracket missing thi!
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  title     String
+  message   String
+  userId    Int? // ✅ optional (nullable)
+  user      User?    @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
